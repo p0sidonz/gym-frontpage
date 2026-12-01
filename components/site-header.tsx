@@ -56,9 +56,9 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/register"
-            className="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold transition-colors"
+            className="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold transition-colors shadow-sm shadow-brand-500/20"
           >
-            Get Started Free
+            Start Free Demo
           </Link>
         </div>
 

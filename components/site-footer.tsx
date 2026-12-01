@@ -24,7 +24,9 @@ export function SiteFooter() {
             </div>
             <span className="font-bold text-foreground">Fetch Fitness</span>
           </div>
-          <p className="text-xs text-muted-foreground leading-relaxed">The all-in-one SaaS platform for modern gyms and fitness studios.</p>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            The modern operating system for gyms &amp; fitness studios across Web and Android.
+          </p>
         </div>
         <div>
           <h4 className="font-semibold text-foreground text-sm mb-3">Product</h4>
