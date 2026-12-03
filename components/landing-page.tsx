@@ -12,28 +12,38 @@ import type { LandingFeatureCardRow, SubscriptionPlanRow } from '@/lib/fetch-lan
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { HeroShowcase } from '@/components/hero-showcase'
+import { ProductOfferings } from '@/components/product-offerings'
 import { getSupportEmail } from '@/lib/site'
 import * as LucideIcons from 'lucide-react'
 import {
   ArrowRight,
+  Building2,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
   Clock,
   CreditCard,
+  Dumbbell,
+  FileSpreadsheet,
   FileText,
+  Globe,
   Loader2,
+  Lock,
   Mail,
   MessageCircle,
   MessageSquare,
+  Printer,
+  Salad,
   Send,
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Star,
   UserCheck,
+  UserPlus,
   Users,
+  Wallet,
+  WifiOff,
   Zap,
 } from 'lucide-react'
 import { cn, formatSubscriptionBillingSuffix } from '@/lib/utils'
@@ -49,74 +59,87 @@ function LandingFeatureIcon({ name, className }: { name: string; className?: str
 
 const HIGHLIGHTS = [
   {
-    icon: MessageCircle,
-    accent: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-    badge: 'WhatsApp Automation',
-    title: 'Auto-Welcome + GST Invoice PDFs',
-    desc: 'Every new sign-up and renewal automatically receives a clean WhatsApp confirmation with their branded tax invoice attached.',
+    icon: Lock,
+    accent: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+    badge: 'Anti-Fraud OTP',
+    title: 'Scoped Access + Owner OTP Lock',
+    desc: 'Stop hidden discounts and unauthorized edits. Set Off / View / OTP Edit / Full per module so sensitive changes require Owner SMS or Email OTP.',
+  },
+  {
+    icon: WifiOff,
+    accent: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
+    badge: 'Offline Android',
+    title: 'Works Even in Zero-Signal Basements',
+    desc: 'Boot saved staff logins offline, look up members & pending dues via local SQLite, queue Check-Ins, Leads & Notes, and auto-sync online.',
   },
   {
     icon: CreditCard,
     accent: 'text-brand-400 bg-brand-500/10 border-brand-500/20',
     badge: 'Smart Billing',
-    title: 'Upgrades, Pro-Rata & Partial Dues',
-    desc: 'Switch plans mid-cycle without spreadsheets. Unused balance credits automatically into upgrades, renewals, or personal training.',
+    title: 'Pro-Rata Credits, Dues & 80mm Print',
+    desc: 'Enable custom payment modes (UPI, Cash, GPay QR, Card), auto-credit mid-cycle upgrades, track partial due dates, and print A4 or 80mm bills.',
   },
   {
-    icon: Smartphone,
-    accent: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
-    badge: 'Web + Android App',
-    title: 'Dedicated Portals for Every Role',
-    desc: 'Owners, trainers, receptionists, and members each get an interface tailored to their daily tasks — synced in real time.',
+    icon: MessageCircle,
+    accent: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    badge: 'WhatsApp + GST',
+    title: 'Auto-Welcome Templates + PDF Invoices',
+    desc: 'Send approved Meta WhatsApp welcome confirmations with attached GST tax invoices, plus scheduled renewal reminders across WhatsApp, SMS & Email.',
   },
-  {
-    icon: Sparkles,
-    accent: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-    badge: 'Leads CRM',
-    title: 'Walk-In Matching Without Duplicates',
-    desc: 'Match inquiries automatically by phone or email, assign follow-ups, and convert prospects to active members in one tap.',
-  },
+]
+
+const CORE_MODULES_STRIP = [
+  { icon: Users, title: 'Members CRM & Photos', sub: 'First/Middle/Last name, CSV bulk import & profile photos' },
+  { icon: CreditCard, title: 'Pro-Rata Billing & Dues', sub: 'Mid-plan upgrades, wallet credits & partial balance dates' },
+  { icon: Wallet, title: 'Custom Payment Modes', sub: 'Configure Cash, UPI, Card, GPay QR, Bank Transfer or Cheque' },
+  { icon: Printer, title: 'A4 PDF & 80mm Thermal', sub: 'Instant GST tax invoices ready for counter thermal printers' },
+  { icon: WifiOff, title: 'Offline Android App', sub: 'Offline login persistence, member lookup, check-ins & leads' },
+  { icon: Lock, title: 'Staff Roles & Owner OTP', sub: 'Off / View / OTP Edit / Full module permissions & lock' },
+  { icon: UserPlus, title: 'Walk-In CRM & Auto-Match', sub: 'Prevents duplicate leads/members by phone & email' },
+  { icon: Dumbbell, title: 'Trainers, PT & Payroll', sub: 'Client assignments, session tracking, commissions & salaries' },
+  { icon: Salad, title: 'Diet, Workouts & Classes', sub: 'Meal charts, day-wise exercise schedules & class booking' },
+  { icon: Globe, title: 'Member App & Public Site', sub: 'Digital membership pass + shareable gym showcase URL' },
 ]
 
 const ROLE_VIEWS = [
   {
     id: 'owner',
     label: 'Owner & Partner',
-    headline: 'Complete revenue visibility without chasing spreadsheets',
+    headline: 'Complete revenue & fraud control across every branch from one login',
     points: [
-      'Track today’s collections, monthly net profit, expenses & pending dues live',
-      'Automate expiry reminders on WhatsApp, SMS & Email',
-      'Compare multi-branch performance from one unified login',
+      'Watch collections, net cashbook profit, expenses, pending dues & AM/PM staff attendance live',
+      'Enforce Owner Email + SMS OTP locks on discounts, bill edits, member changes & deletes',
+      'Configure custom payment modes, GSTIN invoice footers, WhatsApp automations & trainer payroll',
     ],
   },
   {
     id: 'trainer',
     label: 'Trainers',
-    headline: 'Focus on coaching while workouts, attendance & payouts stay organized',
+    headline: 'Focus on coaching while workouts, diet charts, PT sessions & payouts stay clear',
     points: [
-      'Assign custom diet & workout routines straight to member phones',
-      'Clock in for AM/PM shifts and manage Personal Training sessions',
-      'Transparent session tracking and automatic commission logs',
+      'Create day-wise workout routines & per-meal diet plans pushed right to member phones',
+      'View assigned PT clients, deduct sessions in 1 tap & review personal commission earnings',
+      'Clock morning/evening shifts and update trainer profile photos right from mobile or web',
     ],
   },
   {
     id: 'frontdesk',
-    label: 'Receptionist',
-    headline: 'Check members in within seconds — zero awkward renewals',
+    label: 'Receptionist (Web & Offline App)',
+    headline: 'Keep the morning & evening rush moving — even when basement Wi-Fi drops',
     points: [
-      'Fast member search & kiosk check-in with instant expiry & due alerts',
-      'Record walk-in leads cleanly before a trial session even begins',
-      'Collect partial dues via UPI, Cash, or Card and send instant receipts',
+      'Instant member search by name/phone with clear Active, Expiring & Pending Due badges',
+      'Check members in & capture walk-in leads offline on Android — synced automatically online',
+      'Add staff follow-up notes, collect partial fees (with Owner OTP if set) & print 80mm bills',
     ],
   },
   {
     id: 'member',
     label: 'Members',
-    headline: 'A premium digital experience members actually love using',
+    headline: 'A polished Member App & self-service pass that makes your gym stand out',
     points: [
-      'Receive branded GST PDF invoices & welcome guides right on WhatsApp',
-      'View active plans, PT sessions, workout charts, diet plans & attendance',
-      'Pay pending dues & download clean receipts anytime',
+      'Access Digital Membership Pass, remaining PT sessions & attendance check-in history',
+      'View assigned diet schedules & daily exercise plans directly in the Web or Android portal',
+      'Download branded GST PDF receipts and upload/update their own profile photo anytime',
     ],
   },
 ]
@@ -124,66 +147,81 @@ const ROLE_VIEWS = [
 const STEPS = [
   {
     step: '01',
-    title: 'Create Your Gym',
-    desc: 'Launch your workspace and add packages, GST details, and branch branding in under 2 minutes.',
+    title: 'Launch Branch & GST in 2 Min',
+    desc: 'Create your gym workspace, add your logo, timings, payment modes, GST number, and membership/PT packages.',
   },
   {
     step: '02',
-    title: 'Import & Automate',
-    desc: 'Bring existing members via CSV, invite trainers & front desk, and turn on WhatsApp reminders.',
+    title: 'Import Members & Invite Team',
+    desc: 'Upload your Excel/CSV roster in bulk, invite trainers & receptionists with scoped OTP permissions, and connect WhatsApp.',
   },
   {
     step: '03',
-    title: 'Grow Renewals',
-    desc: 'Collect fees faster, spot expiring plans early, and scale repeat revenue across branches.',
+    title: 'Collect Faster & Renew Automatically',
+    desc: 'Spot pending dues early, fire automated renewal alerts, and let staff check in members seamlessly — online or offline.',
   },
 ]
 
-const TESTIMONIALS = [
+const USE_CASES = [
   {
-    name: 'Rahul Sharma',
-    role: 'Owner, FitZone Gym',
-    text: 'Fetch Fitness transformed how we manage our 500+ members. Billing that used to take hours now takes minutes.',
-    rating: 5,
+    badge: 'Single-Floor Gyms',
+    icon: Building2,
+    title: 'Replace Paper Registers & Prevent Counter Leakage',
+    desc: 'Perfect for independent gyms moving off notebooks or spreadsheets. Track every cash and UPI rupee cleanly without trusting front-desk staff with blanket delete permissions.',
+    bullets: [
+      'Instant phone/email check prevents duplicate member records',
+      'Partial fee due reminders + 80mm thermal counter receipts',
+      'Basement offline Android check-ins when Wi-Fi disconnects',
+    ],
   },
   {
-    name: 'Priya Patel',
-    role: 'Manager, Iron Paradise',
-    text: 'The diet and workout plan builder alone saved us from using 3 separate apps. Everything is in one place now.',
-    rating: 5,
+    badge: 'PT & Transformation Studios',
+    icon: Dumbbell,
+    title: 'Organize Personal Training, Diet Charts & Commissions',
+    desc: 'Stop juggling separate workout apps and WhatsApp notes. Trainers coach inside one workspace while commissions and salaries calculate cleanly every month.',
+    bullets: [
+      'Day-wise workouts & custom meal plans visible in Member App',
+      '1-tap PT session deductions + client override commissions',
+      'Monthly payslips combining base pay, bonuses & deductions',
+    ],
   },
   {
-    name: 'Arjun Singh',
-    role: 'Owner, CrossFit Hub',
-    text: 'Our renewal rate jumped 40% after enabling automated WhatsApp reminders. Absolute game-changer.',
-    rating: 5,
+    badge: 'Multi-Branch Chains',
+    icon: Globe,
+    title: 'Scale Branches Under One Owner Dashboard',
+    desc: 'Monitor multiple locations without merging member lists or losing staff accountability. Switch branches in 1 click across both Web and Android.',
+    bullets: [
+      'Branch-isolated financials, packages, staff & check-ins',
+      'Dedicated public showcase webpage per branch (/gym/slug)',
+      'Owner OTP approvals safeguard discounts & edits everywhere',
+    ],
   },
 ]
 
 const FAQS = [
   {
-    q: 'Is there a free trial?',
-    a: 'Yes! Start with a 90-day demo at no charge — no credit card required. Paid plans are yearly and billed separately when you upgrade.',
+    q: 'Is there a free trial before paying?',
+    a: 'Yes! Start with a 90-day full-feature demo at zero cost — no credit card required. Paid plans are billed yearly when you choose a member tier.',
   },
   {
-    q: 'Can I switch plans later?',
-    a: 'Absolutely. You can upgrade or downgrade at any time from your dashboard. Changes take effect immediately.',
+    q: 'Does the Android app actually work when internet drops in a basement gym?',
+    a: 'Yes. Once staff sign in online at least once, their session, permissions, members, packages, dues, and notes stay saved locally via SQLite. Staff can check members in, capture walk-in leads, and add member notes offline — everything syncs automatically once internet returns. Payments and OTP-protected edits remain safely online-only.',
   },
   {
-    q: 'Do you support multiple gym branches?',
-    a: 'Yes. Each branch gets its own dashboard, and you can manage all of them from a single owner account.',
+    q: 'How does Fetch Fitness stop reception staff from giving unauthorized discounts or editing bills?',
+    a: 'In Staff Management you assign each staff member Off, View, OTP Edit, or Full per module. With OTP Edit or branch-wide OTP locks enabled, editing payments, member details, or packages requires a 6-digit OTP sent to the Gym Owner’s phone/email.',
   },
   {
-    q: 'Is my data secure?',
-    a: 'With row-level security, encrypted passwords, SSL protection, and regular backups.',
+    q: 'Can we use custom payment modes like GPay QR or Cheque, and collect partial payments?',
+    a: 'Yes. Configure active payment modes in Settings (Cash, UPI, Card, Bank Transfer, or add custom modes like GPay QR / Cheque). Enrollments and renewals support full, partial, or due-date billing with automatic balance tracking.',
   },
   {
-    q: 'Can I import my existing member data?',
-    a: 'Yes. We support CSV imports for members, and our support team can help with bulk migrations.',
+    q: 'Do you support WhatsApp PDF invoices and 80mm thermal receipt printers?',
+    a: 'Yes. You can print clean A4 PDF tax invoices or 80mm thermal slips from browser/mobile print dialogs, and trigger Meta WhatsApp templates with auto-attached GST invoice PDFs.',
   },
   {
-    q: 'What payment methods do members use?',
-    a: 'Fetch Fitness supports cash, card, UPI, bank transfer, and online payments for member billing.',
+    q: 'Can I manage multiple gym branches and import my old Excel data?',
+    a: 'Yes. Multi-branch owners switch gyms from the header/drawer using one login, and bulk CSV import brings in existing members cleanly.',
   },
 ]
 
@@ -377,19 +415,19 @@ export function LandingPage({
             <div className="lg:col-span-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-500 dark:text-brand-400 text-xs font-semibold mb-6">
                 <Zap className="w-3.5 h-3.5" />
-                Trusted by 500+ gyms across India · Web &amp; Android
+                Web Dashboard + Offline-Ready Android App
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-foreground">
-                The Operating System for{' '}
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-foreground">
+                Run Every Gym Floor Without{' '}
                 <span className="bg-gradient-to-r from-brand-400 via-brand-500 to-emerald-400 bg-clip-text text-transparent">
-                  High-Growth Gyms
+                  Leakage or Wi-Fi Stress
                 </span>
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Automate member enrollments, WhatsApp GST invoices, attendance check-ins, diet &amp; workout plans, and staff
-                payouts from one fast platform.
+                Manage member enrollments, automated WhatsApp GST invoices, pro-rata upgrades &amp; dues, Owner OTP
+                anti-fraud locks, trainer commissions, and offline Android check-ins from one fast system.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3.5">
@@ -401,10 +439,10 @@ export function LandingPage({
                 </Link>
                 <button
                   type="button"
-                  onClick={() => scrollTo('pricing')}
+                  onClick={() => scrollTo('modules')}
                   className="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-border bg-card/60 hover:bg-black/5 dark:hover:bg-white/5 font-semibold text-sm transition-colors"
                 >
-                  Compare Plans
+                  Explore What&apos;s Included
                 </button>
               </div>
 
@@ -413,26 +451,26 @@ export function LandingPage({
                   <Check className="w-3.5 h-3.5 text-emerald-500" /> No credit card required
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-500" /> Setup in 2 minutes
+                  <Check className="w-3.5 h-3.5 text-emerald-500" /> Works offline on Android
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-500" /> Cancel anytime
+                  <Check className="w-3.5 h-3.5 text-emerald-500" /> Owner OTP anti-fraud built in
                 </span>
               </div>
 
-              {/* Quick Proof Bar */}
+              {/* Product Capability Bar */}
               <div className="mt-9 pt-7 border-t border-border/70 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
                 <div>
-                  <p className="text-xl sm:text-2xl font-extrabold text-foreground tabular-nums">500+</p>
-                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Active Gyms &amp; Studios</p>
+                  <p className="text-xl sm:text-2xl font-extrabold text-foreground tabular-nums">4 Portals</p>
+                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Owner · Trainer · Desk · Member</p>
                 </div>
                 <div>
-                  <p className="text-xl sm:text-2xl font-extrabold text-emerald-500 tabular-nums">+40%</p>
-                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Faster Renewals</p>
+                  <p className="text-xl sm:text-2xl font-extrabold text-emerald-500 tabular-nums">90 Days</p>
+                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Full-Feature Free Demo</p>
                 </div>
                 <div>
-                  <p className="text-xl sm:text-2xl font-extrabold text-foreground tabular-nums">99.9%</p>
-                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Cloud Uptime</p>
+                  <p className="text-xl sm:text-2xl font-extrabold text-foreground tabular-nums">Offline OK</p>
+                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">Basement Check-Ins &amp; Leads</p>
                 </div>
               </div>
             </div>
@@ -495,25 +533,25 @@ export function LandingPage({
         </div>
       </section>
 
+      {/* ══════════════ INTERACTIVE PRODUCT MODULES & COMPARISON ══════════════ */}
+      <ProductOfferings onRequestDemo={() => scrollTo('contact')} />
+
       {/* ══════════════ DYNAMIC PLATFORM FEATURES ══════════════ */}
-      <section id="features" className="py-20 sm:py-28 px-4 sm:px-6">
+      <section id="features" className="py-20 sm:py-24 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-brand-500 dark:text-brand-400 mb-2">
               All-Inclusive Toolkit
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Everything Your Gym Needs</h2>
-            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
-              Every plan unlocks full platform capabilities — members, billing, attendance, workouts, staff, and analytics.
+            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+              Every plan unlocks full platform capabilities — members CRM, billing &amp; dues, attendance, walk-in leads,
+              workouts &amp; diet, staff payroll, security OTPs, and analytics.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {!featureCards.length ? (
-              <div className="col-span-full text-center py-8 text-muted-foreground text-sm">
-                Feature list will appear here once configured.
-              </div>
-            ) : (
-              featureCards.map((f) => (
+          {featureCards.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-12">
+              {featureCards.map((f) => (
                 <div
                   key={f.id}
                   className="glass-card p-5 border border-border/80 hover:border-brand-500/40 hover:-translate-y-0.5 transition-all duration-200 group"
@@ -524,8 +562,41 @@ export function LandingPage({
                   <h3 className="font-semibold text-foreground text-sm">{f.title}</h3>
                   <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{f.description}</p>
                 </div>
-              ))
-            )}
+              ))}
+            </div>
+          )}
+
+          <div className="glass-card p-6 sm:p-7 border border-border/80">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-foreground">Complete Shipped Capabilities Checklist</h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Included natively across Web Dashboard &amp; Fetch Fitness Android App
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-emerald-500 inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4" /> Ready from Day 1
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              {CORE_MODULES_STRIP.map((m) => {
+                const Icon = m.icon
+                return (
+                  <div
+                    key={m.title}
+                    className="rounded-xl border border-border/70 bg-background/70 dark:bg-surface-100/60 p-3.5 flex items-start gap-3"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-500 dark:text-brand-400 flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-foreground leading-snug">{m.title}</p>
+                      <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">{m.sub}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -614,7 +685,7 @@ export function LandingPage({
       {/* ══════════════ PRICING ══════════════ */}
       <section id="pricing" className="py-20 sm:py-28 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
+          <div className="text-center mb-10">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-brand-500 dark:text-brand-400 mb-2">
               Simple Transparent Pricing
             </span>
@@ -624,6 +695,27 @@ export function LandingPage({
               {pricingReady && showInr && gstEnabled ? ' (INR, excl. GST — 18% at checkout in India)' : ''}
               {pricingReady && !showInr ? ' (USD for international visitors)' : ''}. Upgrade anytime.
             </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10 text-xs">
+            {[
+              { icon: Smartphone, label: 'Web + Android App' },
+              { icon: WifiOff, label: 'Offline Check-Ins & Leads' },
+              { icon: Lock, label: 'Owner OTP Anti-Fraud' },
+              { icon: Printer, label: 'A4 & 80mm Printing' },
+              { icon: FileSpreadsheet, label: 'CSV Bulk Import' },
+            ].map((pill) => {
+              const Icon = pill.icon
+              return (
+                <span
+                  key={pill.label}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/80 bg-surface-100/70 text-foreground/90 font-medium"
+                >
+                  <Icon className="w-3.5 h-3.5 text-brand-500 dark:text-brand-400" />
+                  {pill.label}
+                </span>
+              )
+            })}
           </div>
 
           <Tooltip.Provider delayDuration={200}>
@@ -808,41 +900,47 @@ export function LandingPage({
         </div>
       </section>
 
-      {/* ══════════════ TESTIMONIALS ══════════════ */}
-      <section id="testimonials" className="py-20 sm:py-28 px-4 sm:px-6 bg-black/[0.025] dark:bg-white/[0.02] border-y border-border/60">
-        <div className="max-w-5xl mx-auto">
+      {/* ══════════════ GYM FORMAT USE CASES ══════════════ */}
+      <section id="use-cases" className="py-20 sm:py-28 px-4 sm:px-6 bg-black/[0.025] dark:bg-white/[0.02] border-y border-border/60">
+        <div id="testimonials" className="sr-only" />
+        <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-brand-500 dark:text-brand-400 mb-2">
-              Real Results
+              Tailored to Your Model
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Loved by Gym Owners</h2>
-            <p className="mt-3 text-muted-foreground">Hear from fitness businesses already growing on Fetch Fitness.</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Built for Every Fitness Business</h2>
+            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
+              Whether you run one busy local gym floor, a coaching studio, or multiple branches — Fetch Fitness adapts to your workflow.
+            </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="glass-card p-6 border border-border/80 flex flex-col justify-between">
-                <div>
-                  <div className="flex gap-0.5 mb-4">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+            {USE_CASES.map((u) => {
+              const Icon = u.icon
+              return (
+                <div key={u.badge} className="glass-card p-6 border border-border/80 flex flex-col justify-between space-y-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="w-10 h-10 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 dark:text-brand-400 flex items-center justify-center">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-muted text-muted-foreground">
+                        {u.badge}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-foreground text-base sm:text-lg leading-snug">{u.title}</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{u.desc}</p>
+                  </div>
+                  <div className="pt-4 border-t border-border/70 space-y-2">
+                    {u.bullets.map((b) => (
+                      <div key={b} className="flex items-start gap-2 text-xs text-foreground/90">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </div>
                     ))}
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">&ldquo;{t.text}&rdquo;</p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-border/70 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-brand-500/15 text-brand-500 dark:text-brand-400 flex items-center justify-center text-xs font-bold shrink-0">
-                    {t.name
-                      .split(' ')
-                      .map((w) => w[0])
-                      .join('')}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground text-sm">{t.name}</p>
-                    <p className="text-xs text-muted-foreground">{t.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>

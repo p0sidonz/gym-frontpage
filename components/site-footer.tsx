@@ -31,14 +31,17 @@ export function SiteFooter() {
         <div>
           <h4 className="font-semibold text-foreground text-sm mb-3">Product</h4>
           <div className="space-y-2">
+            <Link href="/#modules" onClick={(e) => handleNavClick(e, 'modules')} className="block text-xs text-muted-foreground hover:text-foreground">
+              Modules
+            </Link>
             <Link href="/#features" onClick={(e) => handleNavClick(e, 'features')} className="block text-xs text-muted-foreground hover:text-foreground">
               Features
             </Link>
             <Link href="/#pricing" onClick={(e) => handleNavClick(e, 'pricing')} className="block text-xs text-muted-foreground hover:text-foreground">
               Pricing
             </Link>
-            <Link href="/#testimonials" onClick={(e) => handleNavClick(e, 'testimonials')} className="block text-xs text-muted-foreground hover:text-foreground">
-              Testimonials
+            <Link href="/#use-cases" onClick={(e) => handleNavClick(e, 'use-cases')} className="block text-xs text-muted-foreground hover:text-foreground">
+              Gym Formats
             </Link>
           </div>
         </div>

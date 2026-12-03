@@ -28,9 +28,9 @@ function buildSoftwareJsonLd(plans: SubscriptionPlanRow[], featureTitles: string
     '@type': 'SoftwareApplication',
     name: 'Fetch Fitness',
     description:
-      'All-in-one gym management: members, billing, attendance, staff, classes, and communications.',
+      'All-in-one gym management SaaS across Web and Offline-Ready Android: memberships, pro-rata billing, GST & 80mm receipts, WhatsApp automation, Owner OTP security, trainer payroll, leads CRM, and member app.',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
+    operatingSystem: 'Web, Android',
     ...(featureTitles.length > 0 ? { featureList: featureTitles } : {}),
     ...(offers.length > 0 ? { offers } : {}),
   }

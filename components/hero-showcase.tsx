@@ -8,21 +8,26 @@ import {
   CheckCheck,
   CreditCard,
   FileText,
+  Lock,
   MessageCircle,
+  Printer,
   ShieldCheck,
   Sparkles,
   TrendingUp,
   UserCheck,
   Users,
+  WifiOff,
+  Clock,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-type ShowcaseTab = 'dashboard' | 'whatsapp' | 'billing'
+type ShowcaseTab = 'dashboard' | 'whatsapp' | 'billing' | 'offline'
 
 const TABS: { id: ShowcaseTab; label: string; icon: typeof BarChart3 }[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
-  { id: 'whatsapp', label: 'WhatsApp & PDF', icon: MessageCircle },
-  { id: 'billing', label: 'Plans & Billing', icon: CreditCard },
+  { id: 'dashboard', label: 'Owner Hub', icon: BarChart3 },
+  { id: 'whatsapp', label: 'WhatsApp & GST', icon: MessageCircle },
+  { id: 'billing', label: 'Billing & OTP', icon: CreditCard },
+  { id: 'offline', label: 'Offline App', icon: WifiOff },
 ]
 
 const REVENUE_BARS = [
@@ -56,11 +61,11 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
             </div>
             <span className="ml-2 text-[11px] font-semibold text-muted-foreground hidden sm:inline">
-              IronPulse Fitness · Live Workspace
+              Sample Gym Workspace · Interactive Tour
             </span>
           </div>
 
-          <div className="flex items-center gap-1 bg-muted/70 dark:bg-surface-100 p-1 rounded-xl border border-border/70">
+          <div className="flex flex-wrap items-center gap-1 bg-muted/70 dark:bg-surface-100 p-1 rounded-xl border border-border/70">
             {TABS.map((t) => {
               const Icon = t.icon
               const active = tab === t.id
@@ -90,7 +95,7 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
         </div>
 
         {/* Dynamic Tab Content */}
-        <div className="p-4 sm:p-5 min-h-[340px]">
+        <div className="p-4 sm:p-5 min-h-[348px]">
           <AnimatePresence mode="wait">
             {tab === 'dashboard' && (
               <motion.div
@@ -101,38 +106,36 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                 transition={{ duration: 0.18 }}
                 className="space-y-4"
               >
-                {/* KPI Trio */}
                 <div className="grid grid-cols-3 gap-2.5">
                   <div className="rounded-xl border border-border/80 bg-background/70 dark:bg-surface-100/70 p-3">
                     <p className="text-[10px] font-medium text-muted-foreground">Monthly Collection</p>
                     <p className="text-base sm:text-lg font-extrabold text-foreground mt-1 tabular-nums">₹4,92,500</p>
                     <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-emerald-500 mt-0.5">
-                      <TrendingUp className="w-3 h-3" /> +18.4%
+                      <TrendingUp className="w-3 h-3" /> Cash · UPI · Card
                     </span>
                   </div>
                   <div className="rounded-xl border border-border/80 bg-background/70 dark:bg-surface-100/70 p-3">
                     <p className="text-[10px] font-medium text-muted-foreground">Active Members</p>
                     <p className="text-base sm:text-lg font-extrabold text-foreground mt-1 tabular-nums">418</p>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-brand-400 mt-0.5">
-                      <Users className="w-3 h-3" /> 27 new
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-500 mt-0.5">
+                      <Users className="w-3 h-3" /> 14 pending dues
                     </span>
                   </div>
                   <div className="rounded-xl border border-border/80 bg-background/70 dark:bg-surface-100/70 p-3">
                     <p className="text-[10px] font-medium text-muted-foreground">Check-ins Today</p>
                     <p className="text-base sm:text-lg font-extrabold text-foreground mt-1 tabular-nums">164</p>
                     <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-sky-400 mt-0.5">
-                      <Activity className="w-3 h-3" /> Peak 6 PM
+                      <Activity className="w-3 h-3" /> Live Desk Feed
                     </span>
                   </div>
                 </div>
 
-                {/* Revenue Trend + Recent Activity */}
                 <div className="grid sm:grid-cols-5 gap-3">
                   <div className="sm:col-span-3 rounded-xl border border-border/80 bg-background/70 dark:bg-surface-100/60 p-3.5">
                     <div className="flex items-center justify-between mb-3">
-                      <p className="text-xs font-bold text-foreground">Revenue Growth</p>
+                      <p className="text-xs font-bold text-foreground">Revenue &amp; Net Profit</p>
                       <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
-                        Auto-Reconciled
+                        Multi-Branch Synced
                       </span>
                     </div>
                     <div className="h-28 flex items-end justify-between gap-2 pt-3">
@@ -157,11 +160,11 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                   </div>
 
                   <div className="sm:col-span-2 rounded-xl border border-border/80 bg-background/70 dark:bg-surface-100/60 p-3.5 space-y-2.5">
-                    <p className="text-xs font-bold text-foreground">Live Floor Feed</p>
+                    <p className="text-xs font-bold text-foreground">Floor Activity</p>
                     {[
-                      { name: 'Aarav Verma', note: 'Annual Pro · ₹14,999', badge: 'Paid', color: 'text-emerald-500 bg-emerald-500/10' },
-                      { name: 'Sneha Nair', note: 'Checked in · QR Pass', badge: 'In', color: 'text-sky-400 bg-sky-500/10' },
-                      { name: 'Kabir Mehta', note: 'Renewal alert sent', badge: 'WhatsApp', color: 'text-brand-400 bg-brand-500/10' },
+                      { name: 'Aarav Verma', note: 'Annual Pro · UPI Paid', badge: 'Paid', color: 'text-emerald-500 bg-emerald-500/10' },
+                      { name: 'Sneha Nair', note: 'Checked in · Front Desk', badge: 'In', color: 'text-sky-400 bg-sky-500/10' },
+                      { name: 'Kabir Mehta', note: 'Invoice PDF dispatched', badge: 'WhatsApp', color: 'text-brand-400 bg-brand-500/10' },
                     ].map((row) => (
                       <div key={row.name} className="flex items-center justify-between gap-2 py-1 border-b border-border/40 last:border-0">
                         <div className="min-w-0">
@@ -191,13 +194,13 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                   <div className="px-3.5 py-2.5 bg-[#202c33] border-b border-white/10 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full bg-emerald-600/30 text-emerald-300 flex items-center justify-center text-xs font-bold">
-                        IP
+                        FF
                       </div>
                       <div>
                         <p className="text-xs font-bold text-white flex items-center gap-1">
-                          IronPulse Fitness <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                          Your Gym Brand <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                         </p>
-                        <p className="text-[10px] text-[#8696a0]">Auto-Welcome + Tax Invoice · Instant Send</p>
+                        <p className="text-[10px] text-[#8696a0]">Meta Template + Auto Tax Invoice PDF</p>
                       </div>
                     </div>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
@@ -216,7 +219,7 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                             <p className="text-[11px] font-semibold text-white truncate">
                               INV-1FACA73D — Aarav Verma.pdf
                             </p>
-                            <p className="text-[9.5px] text-[#b8d8d0]">Branded GST Invoice · Auto-attached</p>
+                            <p className="text-[9.5px] text-[#b8d8d0]">Branded GST Tax Invoice · Auto-attached</p>
                           </div>
                         </div>
                         <p>
@@ -231,9 +234,12 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1">
-                  <span>Zero manual PDFs — triggers on member enrollment &amp; renewal</span>
-                  <span className="font-semibold text-emerald-500">99.4% delivery</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground px-1">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Printer className="w-3.5 h-3.5 text-brand-400" />
+                    Also prints A4 PDF &amp; 80mm thermal receipts at desk
+                  </span>
+                  <span className="font-semibold text-emerald-500">SMS + Email supported</span>
                 </div>
               </motion.div>
             )}
@@ -248,17 +254,17 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                 className="space-y-3"
               >
                 <div className="rounded-xl border border-border/80 bg-background/75 dark:bg-surface-100/75 p-3.5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-full bg-brand-500/15 text-brand-400 flex items-center justify-center font-bold text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-9 h-9 rounded-full bg-brand-500/15 text-brand-400 flex items-center justify-center font-bold text-xs shrink-0">
                         AV
                       </div>
-                      <div>
-                        <p className="text-xs font-bold text-foreground">Aarav Verma · Plan Upgrade</p>
-                        <p className="text-[10.5px] text-muted-foreground">Quarterly → 12-Month Elite + Personal Training</p>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-foreground truncate">Aarav Verma · Mid-Plan Upgrade</p>
+                        <p className="text-[10.5px] text-muted-foreground truncate">Quarterly → 12-Month + Personal Training</p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 shrink-0">
                       Pro-Rata Applied
                     </span>
                   </div>
@@ -273,13 +279,20 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                       <span className="font-semibold text-emerald-500">- ₹2,400</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Collected (UPI)</span>
+                      <span className="text-muted-foreground">Paid (GPay QR)</span>
                       <span className="font-semibold text-foreground">₹14,000</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Auto-Tracked Due</span>
+                      <span className="text-muted-foreground">Due Balance</span>
                       <span className="font-semibold text-amber-500">₹2,100</span>
                     </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-amber-500">
+                      <Lock className="w-3.5 h-3.5" /> Owner OTP Guard Active
+                    </span>
+                    <span className="text-muted-foreground">Staff edits verified via Owner SMS/Email OTP</span>
                   </div>
                 </div>
 
@@ -287,17 +300,78 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                   <div className="rounded-xl border border-border/80 bg-background/75 dark:bg-surface-100/75 p-3 flex items-center gap-2.5">
                     <UserCheck className="w-4 h-4 text-brand-400 shrink-0" />
                     <div>
-                      <p className="text-[11px] font-bold text-foreground">Staff Commissions</p>
-                      <p className="text-[10px] text-muted-foreground">Auto-split trainer payouts</p>
+                      <p className="text-[11px] font-bold text-foreground">Trainer Payouts</p>
+                      <p className="text-[10px] text-muted-foreground">Commissions + salary ledger</p>
                     </div>
                   </div>
                   <div className="rounded-xl border border-border/80 bg-background/75 dark:bg-surface-100/75 p-3 flex items-center gap-2.5">
                     <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
                     <div>
-                      <p className="text-[11px] font-bold text-foreground">Prospect Matching</p>
-                      <p className="text-[10px] text-muted-foreground">Links leads cleanly by phone</p>
+                      <p className="text-[11px] font-bold text-foreground">No Duplicates</p>
+                      <p className="text-[10px] text-muted-foreground">Matches phone &amp; email leads</p>
                     </div>
                   </div>
+                </div>
+              </motion.div>
+            )}
+
+            {tab === 'offline' && (
+              <motion.div
+                key="offline"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18 }}
+                className="space-y-3"
+              >
+                <div className="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-amber-500 font-bold">
+                  <span className="inline-flex items-center gap-1.5">
+                    <WifiOff className="w-3.5 h-3.5 shrink-0" />
+                    Offline Mode • Showing saved gym data • 2 queued
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-[10px]">Basement OK</span>
+                </div>
+
+                <div className="rounded-xl border border-border/80 bg-background/75 dark:bg-surface-100/75 p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-bold text-foreground">Android Front Desk Queue</p>
+                    <span className="text-[10px] text-muted-foreground">Auto-syncs on Wi-Fi/4G return</span>
+                  </div>
+                  {[
+                    {
+                      title: 'Member Check-In: Priya Nair',
+                      sub: 'Active Annual Plan · Saved locally',
+                      badge: 'Pending Sync',
+                    },
+                    {
+                      title: 'Walk-In Lead: Arjun Mehta',
+                      sub: 'Trial inquiry · +91 98***3210',
+                      badge: 'Pending Sync',
+                    },
+                    {
+                      title: 'Member Note: Priya Nair',
+                      sub: 'Morning mobility warm-up note',
+                      badge: 'Saved Locally',
+                    },
+                  ].map((q) => (
+                    <div
+                      key={q.title}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-background/70 dark:bg-surface-50/70 px-3 py-2"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-bold text-foreground truncate">{q.title}</p>
+                        <p className="text-[10px] text-muted-foreground truncate">{q.sub}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[9.5px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-500 border border-amber-500/30 shrink-0">
+                        <Clock className="w-3 h-3" /> {q.badge}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground px-1">
+                  <span>Staff logins &amp; permissions stay accessible cold-start offline</span>
+                  <span className="font-semibold text-emerald-500">Payments safely online-only</span>
                 </div>
               </motion.div>
             )}
@@ -307,7 +381,8 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
         {/* Subtle Footer Action Strip inside Showcase */}
         <div className="px-4 py-2.5 border-t border-border/80 bg-black/[0.02] dark:bg-white/[0.02] flex items-center justify-between gap-2 text-[11px]">
           <span className="text-muted-foreground">
-            Available on <strong className="text-foreground">Web</strong> &amp; <strong className="text-foreground">Android App</strong>
+            Available on <strong className="text-foreground">Web</strong> &amp;{' '}
+            <strong className="text-foreground">Offline-Ready Android App</strong>
           </span>
           {onRequestCallback && (
             <button
@@ -315,7 +390,7 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
               onClick={onRequestCallback}
               className="font-semibold text-brand-500 dark:text-brand-400 hover:underline"
             >
-              Request quick callback →
+              Book walkthrough →
             </button>
           )}
         </div>
@@ -323,4 +398,3 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
     </div>
   )
 }
-

@@ -31,14 +31,21 @@ export function SiteHeader() {
         </Link>
 
         <div className="hidden md:flex items-center gap-6">
-          {['features', 'how-it-works', 'pricing', 'testimonials', 'faq', 'contact'].map((id) => (
+          {[
+            { id: 'modules', label: 'Modules' },
+            { id: 'features', label: 'Features' },
+            { id: 'how-it-works', label: 'How It Works' },
+            { id: 'pricing', label: 'Pricing' },
+            { id: 'faq', label: 'FAQ' },
+            { id: 'contact', label: 'Contact' },
+          ].map((item) => (
             <Link
-              key={id}
-              href={`/#${id}`}
-              onClick={(e) => handleNavClick(e, id)}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors capitalize"
+              key={item.id}
+              href={`/#${item.id}`}
+              onClick={(e) => handleNavClick(e, item.id)}
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              {id === 'contact' ? 'Contact' : id.replace(/-/g, ' ')}
+              {item.label}
             </Link>
           ))}
           <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -72,14 +79,21 @@ export function SiteHeader() {
 
       {mobileNav && (
         <div className="md:hidden border-t border-border bg-background px-4 py-4 space-y-3">
-          {['features', 'how-it-works', 'pricing', 'testimonials', 'faq', 'contact'].map((id) => (
+          {[
+            { id: 'modules', label: 'Modules' },
+            { id: 'features', label: 'Features' },
+            { id: 'how-it-works', label: 'How It Works' },
+            { id: 'pricing', label: 'Pricing' },
+            { id: 'faq', label: 'FAQ' },
+            { id: 'contact', label: 'Contact' },
+          ].map((item) => (
             <Link
-              key={id}
-              href={`/#${id}`}
-              onClick={(e) => handleNavClick(e, id)}
-              className="block w-full text-left text-sm text-muted-foreground hover:text-foreground capitalize py-1.5"
+              key={item.id}
+              href={`/#${item.id}`}
+              onClick={(e) => handleNavClick(e, item.id)}
+              className="block w-full text-left text-sm text-muted-foreground hover:text-foreground py-1.5"
             >
-              {id === 'contact' ? 'Contact' : id.replace(/-/g, ' ')}
+              {item.label}
             </Link>
           ))}
           <Link href="/blog" onClick={() => setMobileNav(false)} className="block w-full text-left text-sm text-muted-foreground hover:text-foreground py-1.5">

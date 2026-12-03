@@ -11,28 +11,32 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Fetch Fitness — All-in-one gym management',
+  title: 'Fetch Fitness — Gym Management Software for Web & Offline Android',
   description:
-    'Members, billing, attendance, diet plans, staff management, and more — one platform for modern gyms.',
+    'All-in-one gym software: member CRM, WhatsApp GST invoices, 80mm thermal receipts, pro-rata billing, Owner OTP fraud protection, offline Android check-ins, trainer commissions, diet/workout plans & member app.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-NKFJHKNCKH"
-          strategy="afterInteractive"
-        />
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
+        {process.env.NODE_ENV === 'production' && (
+          <>
+            <Script
+              async
+              src="https://www.googletagmanager.com/gtag/js?id=G-NKFJHKNCKH"
+              strategy="afterInteractive"
+            />
+            <Script id="google-tag-manager" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 
 gtag('config', 'G-NKFJHKNCKH');
 gtag('config', 'AW-16853228766');`}
-        </Script>
+            </Script>
+          </>
+        )}
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>
         <Providers>{children}</Providers>
