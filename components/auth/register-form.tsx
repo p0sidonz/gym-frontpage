@@ -13,7 +13,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { applyDemoTrialForGymOwner } from '@/lib/demo-trial-gym'
 
-const COUNTRIES = ['India', 'United States', 'United Kingdom', 'Canada', 'Australia', 'UAE', 'Singapore', 'Other']
+import { ALL_COUNTRIES } from '@/lib/countries'
+
+const COUNTRIES = ALL_COUNTRIES
 
 function Field({
   id,

@@ -14,7 +14,9 @@ import { formatPlanMoney, planChargeTotal, planIsDemo, planListAmount } from '@/
 import { Eye, EyeOff, Loader2, ChevronLeft, ChevronRight, Check, CreditCard } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const COUNTRIES = ['India', 'United States', 'United Kingdom', 'Canada', 'Australia', 'UAE', 'Singapore', 'Other']
+import { ALL_COUNTRIES } from '@/lib/countries'
+
+const COUNTRIES = ALL_COUNTRIES
 
 function Field({
   id,

@@ -52,42 +52,42 @@ const MODULE_TABS: {
   },
   {
     id: 'security',
-    label: 'OTP Fraud Shield',
-    tagline: 'Granular Permissions + Owner OTP',
+    label: 'OTP & Activity Logs',
+    tagline: 'Owner Approvals + Change History',
     icon: ShieldCheck,
-    headline: 'Stop front-desk discount leakage and unauthorized member edits',
+    headline: 'Stop hidden discounts and see who changed what — Before & After',
     summary:
-      'Staff can only touch the exact modules you allow. Sensitive actions trigger real-time 6-digit OTP verification straight to the gym owner’s phone & email.',
+      'Staff can only open the screens you allow. Important edits ask for an Owner OTP, and every staff change is saved in an Owner-only Activity Log.',
     bullets: [
-      'Four permission tiers per module: Off, View-Only, OTP Edit, or Full Access across every staff login',
-      'Route edit approvals directly to the Owner’s email & SMS for discounts, member edits, deletions & dues',
-      'Instant staff account lock — disable an ex-employee and block access on Web & Mobile immediately',
-      'Multi-branch owners switch gyms seamlessly without mixing branch financials or staff access',
+      'Four permission levels per staff member: Off, View-Only, OTP Approval, or Full Access',
+      'Send a 6-digit Owner OTP to your phone or email before staff edit bills, discounts, or members',
+      'Owner-only Activity Logs show exact Before → After values whenever receptionists, managers, or trainers edit records',
+      'Switch an ex-employee off instantly on both Web & Mobile, and manage multiple branches from one login',
     ],
     highlights: [
       { label: 'Access Levels', value: 'Off · View · OTP · Full', tone: 'amber' },
-      { label: 'Approval Routing', value: 'Owner Email + SMS', tone: 'brand' },
-      { label: 'Branch Isolation', value: 'Row-Level RLS', tone: 'emerald' },
+      { label: 'Change History', value: 'Before → After Logs', tone: 'brand' },
+      { label: 'Staff Control', value: '1-Tap Account Lock', tone: 'emerald' },
     ],
   },
   {
     id: 'offline',
-    label: 'Offline Android App',
-    tagline: 'Basement & Dead-Zone Ready',
+    label: 'Offline Desk App',
+    tagline: 'Works Even Without Wi-Fi',
     icon: WifiOff,
-    headline: 'Keep checking in members & capturing walk-ins even without signal',
+    headline: 'Keep checking in members & adding leads even in zero-signal basements',
     summary:
-      'Many gyms operate in basements or crowded evening hours where Wi-Fi drops. Fetch Fitness Android stays fast offline and syncs automatically when signal returns.',
+      'If gym Wi-Fi drops during peak hours, your front desk keeps running smoothly offline and syncs automatically as soon as internet comes back.',
     bullets: [
-      'Offline session persistence opens your saved staff portal immediately even on zero signal',
-      'Search saved members, verify expiry dates, check pending dues & inspect staff notes locally via SQLite',
-      'Record member check-ins, walk-in trial leads & member follow-up notes straight into the offline queue',
-      'Financials, OTP-protected edits & WhatsApp dispatches stay safely locked online to prevent double billing',
+      'Open saved staff portals right away without waiting on signal',
+      'Search members, verify active plans, and check pending dues offline',
+      'Log member check-ins, walk-in leads, and staff notes offline — auto-synced when online',
+      'Payments and OTP-protected edits stay safely online-only so bills never double-charge',
     ],
     highlights: [
-      { label: 'Local Engine', value: 'Encrypted Session + SQLite', tone: 'sky' },
-      { label: 'Offline Actions', value: 'Check-Ins · Leads · Notes', tone: 'emerald' },
-      { label: 'Reconnect Sync', value: 'Automatic FIFO Queue', tone: 'brand' },
+      { label: 'Works Offline', value: 'Check-Ins · Leads · Notes', tone: 'emerald' },
+      { label: 'Saved Data', value: 'Members & Pending Dues', tone: 'sky' },
+      { label: 'When Signal Returns', value: 'Auto-Syncs Safely', tone: 'brand' },
     ],
   },
   {
@@ -133,21 +133,21 @@ const MODULE_TABS: {
   {
     id: 'portal',
     label: 'Member App & Site',
-    tagline: 'Digital Pass · Public Gym Page',
+    tagline: 'Diet · Workout · Calculators · Pass',
     icon: Globe,
-    headline: 'Give every member an app login and every branch a live webpage',
+    headline: 'A complete fitness app for your members — under your gym’s name',
     summary:
-      'Members look up their digital pass, plans, visits, and PDF bills themselves — while your gym gets a shareable public landing page for Instagram & Google Maps.',
+      'Instead of using 3 separate apps for calories, workouts, and gym bills, your members get everything cleanly inside one simple Android & iOS app.',
     bullets: [
-      'Auto-generated public gym showcase page featuring your timings, facilities, trainer bios & packages',
-      '1-click Member App invite creates login access for Digital Pass, Workout/Diet plans & attendance history',
-      'Upload and update member, trainer, and owner profile photos cleanly across Web & Mobile',
-      'Automated Meta WhatsApp welcome messages, expiry nudges, and custom template campaign dispatch',
+      'Personal Diet Diary with food search, daily calorie/macro bars & drag-and-drop meals — kept separate from Coach Diet Plans',
+      'Workout Tracker & Muscle Ledger to log real sets, reps & weight (kg/lbs), track personal bests & view coach plans separately',
+      'Daily Water log, editable Body Weight chart (kg/lbs), 1-tap Group Class booking & 4 Fitness Calculators (BMR, Macros, Body Fat, 1RM)',
+      'Digital Gym Pass, downloadable GST invoices, multi-gym switcher, custom light/dark color themes & instant push alerts',
     ],
     highlights: [
-      { label: 'Public Presence', value: 'Live Gym Microsite URL', tone: 'brand' },
-      { label: 'Member Access', value: 'Pass · Visits · Bills · Plans', tone: 'emerald' },
-      { label: 'Photos', value: 'Owner · Staff · Members', tone: 'sky' },
+      { label: 'Daily Trackers', value: 'Food · Lifts · Water · Weight', tone: 'emerald' },
+      { label: 'Built-In Tools', value: '4 Calculators + Classes', tone: 'brand' },
+      { label: 'Gym Presence', value: 'Android · iOS · Public Page', tone: 'sky' },
     ],
   },
 ]
@@ -158,14 +158,19 @@ const COMPARISON_ROWS: {
   fetchWay: string
 }[] = [
   {
-    feature: 'Basement / Zero-Signal Check-Ins',
-    oldWay: 'App stalls or refuses to open when gym Wi-Fi drops',
-    fetchWay: 'Offline SQLite cache + instant queued Check-Ins, Leads & Notes',
+    feature: 'Member Fitness Experience (Diet & Lifts)',
+    oldWay: 'Members use 3 separate apps or paper diet/workout sheets',
+    fetchWay: 'Built-in Food Diary, Workout Ledger, Water, Weight & 4 Calculators — plus Coach Plans',
   },
   {
-    feature: 'Preventing Staff Discount Fraud',
-    oldWay: 'Receptionist shares login or alters fees silently',
-    fetchWay: 'Per-module roles + mandatory Owner Email/SMS OTP before edits',
+    feature: 'Staff Changes & Discount Fraud',
+    oldWay: 'Receptionist changes fees or member details without you knowing',
+    fetchWay: 'Owner OTP lock + Before → After Activity Logs visible only to Owners',
+  },
+  {
+    feature: 'Basement / Zero-Signal Check-Ins',
+    oldWay: 'App stops working when gym Wi-Fi drops',
+    fetchWay: 'Offline Android check-ins, walk-in leads & notes that sync automatically later',
   },
   {
     feature: 'Mid-Cycle Upgrades & Partial Fees',
@@ -173,9 +178,9 @@ const COMPARISON_ROWS: {
     fetchWay: 'Auto pro-rata unused credits, wallet ledger & tracked due dates',
   },
   {
-    feature: 'Billing, Modes & Thermal Printing',
-    oldWay: 'Hardcoded payment labels & slow external PDF apps',
-    fetchWay: 'Custom payment modes (GPay, Cash, Card, UPI) + A4 PDF & 80mm print',
+    feature: 'Billing, Modes & Recorded Invoices',
+    oldWay: 'Hardcoded payment labels, paper bills & no member copy',
+    fetchWay: 'Custom modes (GPay, Cash, UPI, Card) + A4/80mm receipts & member invoice downloads',
   },
   {
     feature: 'WhatsApp Welcome & GST Invoices',
@@ -333,8 +338,9 @@ export function ProductOfferings({ onRequestDemo }: { onRequestDemo: () => void 
 
                   <div className="pt-4 border-t border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <p className="text-xs text-muted-foreground">
-                      Works live across <strong className="text-foreground">Web Dashboard</strong> and{' '}
-                      <strong className="text-foreground">Android App</strong>
+                      Works live across <strong className="text-foreground">Web</strong>,{' '}
+                      <strong className="text-foreground">Android</strong> &amp;{' '}
+                      <strong className="text-foreground">iOS</strong>
                     </p>
                     <button
                       type="button"

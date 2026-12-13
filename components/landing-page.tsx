@@ -18,12 +18,15 @@ import * as LucideIcons from 'lucide-react'
 import {
   ArrowRight,
   Building2,
+  Calculator,
+  CalendarCheck,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
   Clock,
   CreditCard,
+  Droplets,
   Dumbbell,
   FileSpreadsheet,
   FileText,
@@ -61,85 +64,130 @@ const HIGHLIGHTS = [
   {
     icon: Lock,
     accent: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-    badge: 'Anti-Fraud OTP',
-    title: 'Scoped Access + Owner OTP Lock',
-    desc: 'Stop hidden discounts and unauthorized edits. Set Off / View / OTP Edit / Full per module so sensitive changes require Owner SMS or Email OTP.',
+    badge: 'OTP + Audit Logs',
+    title: 'Owner OTP & Activity History',
+    desc: 'Stop silent discounts and billing mistakes. Require Owner OTP for edits and review Before → After staff change logs anytime.',
   },
   {
     icon: WifiOff,
     accent: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
-    badge: 'Offline Android',
-    title: 'Works Even in Zero-Signal Basements',
-    desc: 'Boot saved staff logins offline, look up members & pending dues via local SQLite, queue Check-Ins, Leads & Notes, and auto-sync online.',
+    badge: 'Offline Desk',
+    title: 'Works Even Without Wi-Fi',
+    desc: 'Your front desk can search members, check pending dues, record check-ins, and save walk-in leads offline — synced when online.',
   },
   {
-    icon: CreditCard,
-    accent: 'text-brand-400 bg-brand-500/10 border-brand-500/20',
-    badge: 'Smart Billing',
-    title: 'Pro-Rata Credits, Dues & 80mm Print',
-    desc: 'Enable custom payment modes (UPI, Cash, GPay QR, Card), auto-credit mid-cycle upgrades, track partial due dates, and print A4 or 80mm bills.',
+    icon: Smartphone,
+    accent: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    badge: 'Member App',
+    title: 'Diet, Workouts, Water & Calculators',
+    desc: 'Members get a clean Today dashboard, MyFitnessPal-style food logs, workout & muscle ledger, water/weight tracking, and 4 calculators.',
   },
   {
     icon: MessageCircle,
-    accent: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    accent: 'text-brand-400 bg-brand-500/10 border-brand-500/20',
     badge: 'WhatsApp + GST',
-    title: 'Auto-Welcome Templates + PDF Invoices',
-    desc: 'Send approved Meta WhatsApp welcome confirmations with attached GST tax invoices, plus scheduled renewal reminders across WhatsApp, SMS & Email.',
+    title: 'Auto-Invoices & Renewal Alerts',
+    desc: 'Send approved WhatsApp welcome messages with attached GST PDF bills, print 80mm thermal slips, and collect partial dues cleanly.',
+  },
+]
+
+const MEMBER_APP_CARDS = [
+  {
+    icon: Salad,
+    tone: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
+    tag: 'Personal Diet',
+    title: 'Search Foods & Drag Meals',
+    desc: 'Track Breakfast, Lunch, Dinner & Snacks with protein, carbs, fat & calorie bars. Drag food items between meals in one touch.',
+  },
+  {
+    icon: Dumbbell,
+    tone: 'text-brand-500 bg-brand-500/10 border-brand-500/20',
+    tag: 'Workout & Ledger',
+    title: 'Log Real Sets, Reps & Weights',
+    desc: 'Track every set in kg or lbs, drag to reorder exercises, and swipe to the Muscle Ledger to see personal bests by muscle group.',
+  },
+  {
+    icon: CalendarCheck,
+    tone: 'text-violet-500 bg-violet-500/10 border-violet-500/20',
+    tag: 'Plans vs. Personal',
+    title: 'Coach Plans Stay Separate',
+    desc: 'Follow your trainer’s assigned Workout & Diet Plans cleanly under Plans — without ever mixing up your own daily food or workout logs.',
+  },
+  {
+    icon: Droplets,
+    tone: 'text-sky-500 bg-sky-500/10 border-sky-500/20',
+    tag: 'Water & Weight',
+    title: 'Hydration & Body Weight Trends',
+    desc: 'Tap quick water presets (150–500 ml), check 7-day hydration bars, and log, edit, or delete weight entries anytime in kg or lbs.',
+  },
+  {
+    icon: Calculator,
+    tone: 'text-amber-500 bg-amber-500/10 border-amber-500/20',
+    tag: '4 Calculators',
+    title: 'BMR, Macros, Body Fat & 1RM',
+    desc: 'Built-in calculators let members check daily calories, body fat %, max lift (1RM), and apply Macro targets straight to their Diet goals.',
+  },
+  {
+    icon: Globe,
+    tone: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20',
+    tag: 'Invoices & Classes',
+    title: 'Invoices, Classes & Multi-Gym Login',
+    desc: 'View & download recorded GST invoices, book group classes from Today, switch gyms with 1 login (Email or Phone) & pick your app theme.',
   },
 ]
 
 const CORE_MODULES_STRIP = [
-  { icon: Users, title: 'Members CRM & Photos', sub: 'First/Middle/Last name, CSV bulk import & profile photos' },
-  { icon: CreditCard, title: 'Pro-Rata Billing & Dues', sub: 'Mid-plan upgrades, wallet credits & partial balance dates' },
-  { icon: Wallet, title: 'Custom Payment Modes', sub: 'Configure Cash, UPI, Card, GPay QR, Bank Transfer or Cheque' },
-  { icon: Printer, title: 'A4 PDF & 80mm Thermal', sub: 'Instant GST tax invoices ready for counter thermal printers' },
-  { icon: WifiOff, title: 'Offline Android App', sub: 'Offline login persistence, member lookup, check-ins & leads' },
-  { icon: Lock, title: 'Staff Roles & Owner OTP', sub: 'Off / View / OTP Edit / Full module permissions & lock' },
-  { icon: UserPlus, title: 'Walk-In CRM & Auto-Match', sub: 'Prevents duplicate leads/members by phone & email' },
-  { icon: Dumbbell, title: 'Trainers, PT & Payroll', sub: 'Client assignments, session tracking, commissions & salaries' },
-  { icon: Salad, title: 'Diet, Workouts & Classes', sub: 'Meal charts, day-wise exercise schedules & class booking' },
-  { icon: Globe, title: 'Member App & Public Site', sub: 'Digital membership pass + shareable gym showcase URL' },
+  { icon: Users, title: 'Members CRM & Photos', sub: 'Smart search, CSV bulk import & profile photos' },
+  { icon: CreditCard, title: 'Smart Billing & Dues', sub: 'Upgrades, wallet credits & partial balance reminders' },
+  { icon: Wallet, title: 'Custom Payment Modes', sub: 'Cash, UPI, Card, GPay QR, Bank Transfer or Cheque' },
+  { icon: Printer, title: 'A4 PDF & 80mm Slips', sub: 'GST tax invoices ready for counter thermal printers' },
+  { icon: WifiOff, title: 'Offline Android Desk', sub: 'Member lookup, check-ins & walk-in leads offline' },
+  { icon: Lock, title: 'Owner OTP & Audit Logs', sub: 'Permission tiers, OTP locks & Before → After logs' },
+  { icon: Salad, title: 'Member Diet & Water', sub: 'Food search, drag-and-drop meals & hydration tracker' },
+  { icon: Dumbbell, title: 'Workout & Muscle Ledger', sub: 'Sets/reps/weight logs, body weight & 4 calculators' },
+  { icon: UserPlus, title: 'Trainers, PT & Payroll', sub: 'PT sessions, commissions, shifts & salary slips' },
+  { icon: Globe, title: 'Member Pass & Microsite', sub: 'Android/iOS app, class booking & public gym page' },
 ]
 
 const ROLE_VIEWS = [
   {
     id: 'owner',
     label: 'Owner & Partner',
-    headline: 'Complete revenue & fraud control across every branch from one login',
+    headline: 'See money, staff activity, and every branch in one clean view',
     points: [
-      'Watch collections, net cashbook profit, expenses, pending dues & AM/PM staff attendance live',
-      'Enforce Owner Email + SMS OTP locks on discounts, bill edits, member changes & deletes',
-      'Configure custom payment modes, GSTIN invoice footers, WhatsApp automations & trainer payroll',
+      'Track collections, net profit, expenses, pending dues & AM/PM staff attendance live',
+      'Protect bills with Owner Email/SMS OTP and inspect Owner-only Before → After Activity Logs',
+      'Set payment modes, GST invoice footers, push notifications, WhatsApp messages & staff payroll',
     ],
   },
   {
     id: 'trainer',
     label: 'Trainers',
-    headline: 'Focus on coaching while workouts, diet charts, PT sessions & payouts stay clear',
+    headline: 'Coach clients easily while PT sessions and payouts track themselves',
     points: [
-      'Create day-wise workout routines & per-meal diet plans pushed right to member phones',
-      'View assigned PT clients, deduct sessions in 1 tap & review personal commission earnings',
-      'Clock morning/evening shifts and update trainer profile photos right from mobile or web',
+      'Assign day-wise Workout & Diet Plans that appear cleanly inside the Member App',
+      'Check in members, mark trainer shifts, deduct PT sessions & see monthly commissions',
+      'Create custom routines without changing previously assigned member snapshots',
     ],
   },
   {
     id: 'frontdesk',
-    label: 'Receptionist (Web & Offline App)',
-    headline: 'Keep the morning & evening rush moving — even when basement Wi-Fi drops',
+    label: 'Receptionist & Manager',
+    headline: 'Fast check-ins, clear due badges, and offline desk support',
     points: [
-      'Instant member search by name/phone with clear Active, Expiring & Pending Due badges',
-      'Check members in & capture walk-in leads offline on Android — synced automatically online',
-      'Add staff follow-up notes, collect partial fees (with Owner OTP if set) & print 80mm bills',
+      'Search members or leads fast with clear Active, Expiring & Pending Due badges',
+      'Log member check-ins, pull monthly attendance reports & capture walk-in leads even offline',
+      'Collect fees (with Owner OTP when required) and print A4 or 80mm counter receipts',
     ],
   },
   {
     id: 'member',
-    label: 'Members',
-    headline: 'A polished Member App & self-service pass that makes your gym stand out',
+    label: 'Members (Android & iOS)',
+    headline: 'One simple fitness app for daily food, lifts, water, weight, calculators & gym pass',
     points: [
-      'Access Digital Membership Pass, remaining PT sessions & attendance check-in history',
-      'View assigned diet schedules & daily exercise plans directly in the Web or Android portal',
-      'Download branded GST PDF receipts and upload/update their own profile photo anytime',
+      'Clean Today hub with Group Classes, Digital Gym Pass, GST receipts & multi-gym switcher',
+      'Personal Diet Diary (with food search & drag-and-drop meals), Water & editable Weight logs',
+      'Swipeable Workout & Muscle Ledger, 4 Calculators (BMR/Macros/Body Fat/1RM) & separate Coach Plans',
     ],
   },
 ]
@@ -200,28 +248,44 @@ const USE_CASES = [
 
 const FAQS = [
   {
-    q: 'Is there a free trial before paying?',
-    a: 'Yes! Start with a 90-day full-feature demo at zero cost — no credit card required. Paid plans are billed yearly when you choose a member tier.',
+    q: 'What does the Member App include (Water, Weight, Diet, Workouts & Calculators)?',
+    a: 'Every member gets a clean Today dashboard with Group Classes, Personal Diet Diary (food search + drag-and-drop meals), Workout Tracker & Muscle Ledger (sets, reps, weight in kg/lbs), daily Water tracker, editable Body Weight chart (kg/lbs), and 4 Calculators (BMR, Macros, Body Fat %, and 1RM) — all on Android, iOS & Web.',
   },
   {
-    q: 'Does the Android app actually work when internet drops in a basement gym?',
-    a: 'Yes. Once staff sign in online at least once, their session, permissions, members, packages, dues, and notes stay saved locally via SQLite. Staff can check members in, capture walk-in leads, and add member notes offline — everything syncs automatically once internet returns. Payments and OTP-protected edits remain safely online-only.',
+    q: 'Can gym owners record invoices and let members download their bills?',
+    a: 'Yes! Owners and permitted staff can record full, partial, or upgraded fee payments, pick any active mode (Cash, UPI, GPay QR, Card, Bank Transfer), print A4 PDF GST invoices or 80mm counter thermal slips, and members can view and download their recorded invoices anytime inside Profile → My Invoices & Payments.',
   },
   {
-    q: 'How does Fetch Fitness stop reception staff from giving unauthorized discounts or editing bills?',
-    a: 'In Staff Management you assign each staff member Off, View, OTP Edit, or Full per module. With OTP Edit or branch-wide OTP locks enabled, editing payments, member details, or packages requires a 6-digit OTP sent to the Gym Owner’s phone/email.',
+    q: 'How are Trainer Plans kept separate from a member’s own tracking?',
+    a: 'Trainer-assigned Workout and Diet Plans live cleanly inside the Plans tab (protected as independent snapshots so future template edits don’t overwrite old assignments), while Personal Diet and Personal Workout stay completely separate for members who also track their own meals or lifts.',
   },
   {
-    q: 'Can we use custom payment modes like GPay QR or Cheque, and collect partial payments?',
-    a: 'Yes. Configure active payment modes in Settings (Cash, UPI, Card, Bank Transfer, or add custom modes like GPay QR / Cheque). Enrollments and renewals support full, partial, or due-date billing with automatic balance tracking.',
+    q: 'Do the Fitness Calculators connect with daily Diet goals?',
+    a: 'Yes. Members can swipe across BMR/TDEE, Macros, Body Fat %, and 1RM Strength calculators, toggle Metric (kg/cm) or Imperial (lbs/ft), and tap “Apply to My Diet Goals” on the Macro calculator to update their daily calorie, protein, carb, and fat targets immediately.',
   },
   {
-    q: 'Do you support WhatsApp PDF invoices and 80mm thermal receipt printers?',
-    a: 'Yes. You can print clean A4 PDF tax invoices or 80mm thermal slips from browser/mobile print dialogs, and trigger Meta WhatsApp templates with auto-attached GST invoice PDFs.',
+    q: 'How do Owners track staff edits and stop silent discounts or billing fraud?',
+    a: 'You control per-module staff permissions (Off, View-Only, OTP Edit, or Full Access). Sensitive actions trigger a 6-digit Owner OTP to your phone/email, and the Owner-only Activity & Audit Logs automatically record every create, update (with Before → After values), and delete by Receptionists, Managers, Trainers & Owners.',
   },
   {
-    q: 'Can I manage multiple gym branches and import my old Excel data?',
-    a: 'Yes. Multi-branch owners switch gyms from the header/drawer using one login, and bulk CSV import brings in existing members cleanly.',
+    q: 'Can one member use one login across multiple gyms or sign in by phone number?',
+    a: 'Yes. Members can log in using their registered Phone Number + password, Email + password, or Google. If they join multiple gyms using Fetch Fitness, a gym switcher lets them pick which gym to open, and changing an email at one gym will not break their other gym.',
+  },
+  {
+    q: 'Does the mobile app work when Wi-Fi drops in a basement gym?',
+    a: 'Yes. Staff logins, permissions, members, packages, and due badges stay cached offline on Android. Front-desk check-ins, walk-in leads, and staff notes queue safely offline and sync automatically once internet returns — while payments stay online-only to avoid duplicates.',
+  },
+  {
+    q: 'What do Trainers and Receptionists see when they log in?',
+    a: 'Trainers get a dedicated coaching home with assigned clients, 1-tap PT session tracking, shift check-ins, diet/workout builders & commission/salary details. Receptionists get fast check-in search, monthly attendance reports, walk-in CRM & only the billing/member actions the Owner permits.',
+  },
+  {
+    q: 'Do you support automated WhatsApp invoices and mobile push notifications?',
+    a: 'Yes. Send Meta WhatsApp welcome templates with auto-attached GST invoice PDFs, SMS/Email reminders, and Firebase push notifications where tapping a notification opens directly to Water, Diet, Workout, Weight, or Plans.',
+  },
+  {
+    q: 'Is there a free trial, and can we import members from Excel/CSV?',
+    a: 'Yes! Start with a 90-day full-feature free demo with no credit card required, import your existing Excel/CSV member roster in minutes, and upgrade to a yearly plan anytime as your gym grows.',
   },
 ]
 
@@ -415,19 +479,19 @@ export function LandingPage({
             <div className="lg:col-span-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-500 dark:text-brand-400 text-xs font-semibold mb-6">
                 <Zap className="w-3.5 h-3.5" />
-                Web Dashboard + Offline-Ready Android App
+                Web Dashboard + Android &amp; iOS Apps
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-foreground">
                 Run Every Gym Floor Without{' '}
                 <span className="bg-gradient-to-r from-brand-400 via-brand-500 to-emerald-400 bg-clip-text text-transparent">
-                  Leakage or Wi-Fi Stress
+                  Leakage or Chaos
                 </span>
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Manage member enrollments, automated WhatsApp GST invoices, pro-rata upgrades &amp; dues, Owner OTP
-                anti-fraud locks, trainer commissions, and offline Android check-ins from one fast system.
+                Simple billing, WhatsApp GST invoices, Owner OTP &amp; audit logs, offline front-desk check-ins — plus a
+                complete Member Fitness App with Diet, Workouts, Water, Weight &amp; Calculators.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3.5">
@@ -451,10 +515,10 @@ export function LandingPage({
                   <Check className="w-3.5 h-3.5 text-emerald-500" /> No credit card required
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-500" /> Works offline on Android
+                  <Check className="w-3.5 h-3.5 text-emerald-500" /> Android, iOS &amp; Offline Desk
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-500" /> Owner OTP anti-fraud built in
+                  <Check className="w-3.5 h-3.5 text-emerald-500" /> Full Member Fitness App built in
                 </span>
               </div>
 
@@ -536,6 +600,65 @@ export function LandingPage({
       {/* ══════════════ INTERACTIVE PRODUCT MODULES & COMPARISON ══════════════ */}
       <ProductOfferings onRequestDemo={() => scrollTo('contact')} />
 
+      {/* ══════════════ SIMPLE MEMBER APP SHOWCASE ══════════════ */}
+      <section id="member-app" className="py-16 sm:py-24 px-4 sm:px-6 border-b border-border/60">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 sm:mb-12">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-500">
+                <Smartphone className="w-3.5 h-3.5" /> Built-In Member App (Android &amp; iOS)
+              </span>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                Everything Your Members Need Daily — Made Simple
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                No confusing menus. Every member gets a clean Today screen to track food, workouts, water, weight, and
+                fitness calculators — while your trainer’s assigned plans stay neatly in their own tab.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <span className="px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 font-semibold">
+                Email, Phone &amp; Google Sign-In
+              </span>
+              <span className="px-3 py-1.5 rounded-full border border-border bg-card/80 text-muted-foreground font-semibold">
+                Light &amp; Dark + Color Themes
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {MEMBER_APP_CARDS.map((card, idx) => {
+              const Icon = card.icon
+              return (
+                <motion.div
+                  key={card.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.24, delay: idx * 0.04 }}
+                  className="glass-card p-6 border border-border/80 hover:border-emerald-500/40 transition-all flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className={cn('w-10 h-10 rounded-xl border flex items-center justify-center', card.tone)}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-muted text-muted-foreground">
+                        {card.tag}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-base text-foreground group-hover:text-emerald-500 transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">{card.desc}</p>
+                  </div>
+                </motion.div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* ══════════════ DYNAMIC PLATFORM FEATURES ══════════════ */}
       <section id="features" className="py-20 sm:py-24 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
@@ -571,7 +694,7 @@ export function LandingPage({
               <div>
                 <h3 className="text-base sm:text-lg font-bold text-foreground">Complete Shipped Capabilities Checklist</h3>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Included natively across Web Dashboard &amp; Fetch Fitness Android App
+                  Included natively across Web, Android &amp; iOS Apps
                 </p>
               </div>
               <span className="text-xs font-semibold text-emerald-500 inline-flex items-center gap-1.5">
@@ -699,7 +822,7 @@ export function LandingPage({
 
           <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10 text-xs">
             {[
-              { icon: Smartphone, label: 'Web + Android App' },
+              { icon: Smartphone, label: 'Web · Android · iOS' },
               { icon: WifiOff, label: 'Offline Check-Ins & Leads' },
               { icon: Lock, label: 'Owner OTP Anti-Fraud' },
               { icon: Printer, label: 'A4 & 80mm Printing' },

@@ -30,9 +30,9 @@ export function SiteHeader() {
 
         <div className="hidden md:flex items-center gap-6">
           {[
-            { id: 'modules', label: 'Modules' },
+            { id: 'modules', label: 'Platform' },
+            { id: 'member-app', label: 'Member App' },
             { id: 'features', label: 'Features' },
-            { id: 'how-it-works', label: 'How It Works' },
             { id: 'pricing', label: 'Pricing' },
             { id: 'faq', label: 'FAQ' },
             { id: 'contact', label: 'Contact' },
@@ -78,9 +78,9 @@ export function SiteHeader() {
       {mobileNav && (
         <div className="md:hidden border-t border-border bg-background px-4 py-4 space-y-3">
           {[
-            { id: 'modules', label: 'Modules' },
+            { id: 'modules', label: 'Platform' },
+            { id: 'member-app', label: 'Member App' },
             { id: 'features', label: 'Features' },
-            { id: 'how-it-works', label: 'How It Works' },
             { id: 'pricing', label: 'Pricing' },
             { id: 'faq', label: 'FAQ' },
             { id: 'contact', label: 'Contact' },

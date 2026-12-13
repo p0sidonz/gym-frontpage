@@ -5,13 +5,19 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   Activity,
   BarChart3,
+  Calculator,
   CheckCheck,
   CreditCard,
+  Droplets,
+  Dumbbell,
   FileText,
   Lock,
   MessageCircle,
   Printer,
+  Salad,
+  Scale,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   TrendingUp,
   UserCheck,
@@ -21,13 +27,14 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-type ShowcaseTab = 'dashboard' | 'whatsapp' | 'billing' | 'offline'
+type ShowcaseTab = 'dashboard' | 'member' | 'whatsapp' | 'billing' | 'offline'
 
 const TABS: { id: ShowcaseTab; label: string; icon: typeof BarChart3 }[] = [
   { id: 'dashboard', label: 'Owner Hub', icon: BarChart3 },
-  { id: 'whatsapp', label: 'WhatsApp & GST', icon: MessageCircle },
-  { id: 'billing', label: 'Billing & OTP', icon: CreditCard },
-  { id: 'offline', label: 'Offline App', icon: WifiOff },
+  { id: 'member', label: 'Member App', icon: Smartphone },
+  { id: 'whatsapp', label: 'WhatsApp & Bills', icon: MessageCircle },
+  { id: 'billing', label: 'Fees & OTP', icon: CreditCard },
+  { id: 'offline', label: 'Offline Desk', icon: WifiOff },
 ]
 
 const REVENUE_BARS = [
@@ -177,6 +184,86 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
                       </div>
                     ))}
                   </div>
+                </div>
+              </motion.div>
+            )}
+
+            {tab === 'member' && (
+              <motion.div
+                key="member"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18 }}
+                className="space-y-3"
+              >
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-foreground truncate">Today · IronPulse Fitness</p>
+                    <p className="text-[10.5px] text-muted-foreground truncate">
+                      1 Login across gyms · Group Classes · Coach Plans kept separate
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 shrink-0">
+                    Android &amp; iOS
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl border border-border/80 bg-background/75 dark:bg-surface-100/75 p-3 space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-foreground inline-flex items-center gap-1.5">
+                        <Salad className="w-3.5 h-3.5 text-emerald-500" /> Personal Diet
+                      </span>
+                      <span className="text-[10px] font-semibold text-emerald-500">1,640 kcal</span>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground">
+                      Search foods, track protein/carbs/fat &amp; drag items between meals.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-border/80 bg-background/75 dark:bg-surface-100/75 p-3 space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-foreground inline-flex items-center gap-1.5">
+                        <Dumbbell className="w-3.5 h-3.5 text-brand-500" /> Workout &amp; Ledger
+                      </span>
+                      <span className="text-[10px] font-semibold text-brand-500">70 kg × 8</span>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground">
+                      Log sets, reps &amp; weights (kg/lbs) with muscle group history.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-border/80 bg-background/75 dark:bg-surface-100/75 p-3 space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-foreground inline-flex items-center gap-1.5">
+                        <Droplets className="w-3.5 h-3.5 text-sky-400" /> Water &amp; <Scale className="w-3.5 h-3.5 text-amber-400" /> Weight
+                      </span>
+                      <span className="text-[10px] font-semibold text-sky-400">2.1 L · 72.4 kg</span>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground">
+                      Daily hydration progress + editable body weight trend chart.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-border/80 bg-background/75 dark:bg-surface-100/75 p-3 space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-foreground inline-flex items-center gap-1.5">
+                        <Calculator className="w-3.5 h-3.5 text-violet-400" /> 4 Calculators
+                      </span>
+                      <span className="text-[10px] font-semibold text-violet-400">1-Tap Goal</span>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground">
+                      BMR, Macros, Body Fat % &amp; 1RM — apply calories right to Diet.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border/70 bg-black/[0.025] dark:bg-white/[0.03] px-3 py-2 flex items-center justify-between gap-2 text-[10.5px]">
+                  <span className="text-muted-foreground">
+                    <strong className="text-foreground">Separate Coach Plans &amp; Invoices:</strong> view trainer plans &amp; download your GST bills anytime
+                  </span>
+                  <span className="font-semibold text-emerald-500 shrink-0">Theme &amp; Dark/Light</span>
                 </div>
               </motion.div>
             )}
@@ -381,8 +468,9 @@ export function HeroShowcase({ onRequestCallback }: { onRequestCallback?: () => 
         {/* Subtle Footer Action Strip inside Showcase */}
         <div className="px-4 py-2.5 border-t border-border/80 bg-black/[0.02] dark:bg-white/[0.02] flex items-center justify-between gap-2 text-[11px]">
           <span className="text-muted-foreground">
-            Available on <strong className="text-foreground">Web</strong> &amp;{' '}
-            <strong className="text-foreground">Offline-Ready Android App</strong>
+            Available on <strong className="text-foreground">Web</strong>,{' '}
+            <strong className="text-foreground">Android</strong> &amp;{' '}
+            <strong className="text-foreground">iOS</strong>
           </span>
           {onRequestCallback && (
             <button
