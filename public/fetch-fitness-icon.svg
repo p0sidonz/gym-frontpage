@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="ff-bg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="45%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="ff-spark" x1="220" y1="310" x2="310" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#ff-bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="116" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="6"/>
+  <!-- Diagonal dumbbell / power bar -->
+  <g transform="translate(256 256) rotate(-32) translate(-256 -256)">
+    <!-- Left plates -->
+    <rect x="86" y="190" width="32" height="132" rx="14" fill="#FFFFFF" fill-opacity="0.88"/>
+    <rect x="128" y="158" width="40" height="196" rx="18" fill="#FFFFFF"/>
+    <!-- Center grip bar -->
+    <rect x="164" y="234" width="184" height="44" rx="18" fill="#FFFFFF"/>
+    <!-- Right plates -->
+    <rect x="344" y="158" width="40" height="196" rx="18" fill="#FFFFFF"/>
+    <rect x="394" y="190" width="32" height="132" rx="14" fill="#FFFFFF" fill-opacity="0.88"/>
+  </g>
+  <!-- Emerald energy spark -->
+  <path d="M276 312 L338 312 L292 374 L322 374 L236 444 L264 384 L232 384 Z" fill="url(#ff-spark)"/>
+</svg>

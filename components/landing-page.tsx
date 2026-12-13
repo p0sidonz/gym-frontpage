@@ -407,7 +407,7 @@ export function LandingPage({
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_-15%,rgba(99,102,241,0.22),transparent)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_-15%,rgba(16,185,129,0.22),transparent)]"
         />
 
         <div className="relative max-w-7xl mx-auto">

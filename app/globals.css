@@ -11,7 +11,7 @@
     --card-foreground: 224 15% 12%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 15% 12%;
-    --primary: 239 84% 60%;
+    --primary: 160 84% 39%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 14% 92%;
     --secondary-foreground: 224 15% 20%;
@@ -23,7 +23,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 220 15% 86%;
     --input: 220 15% 86%;
-    --ring: 239 84% 60%;
+    --ring: 160 84% 39%;
     --radius: 0.6rem;
 
     --surface: 248 249 252;
@@ -48,7 +48,7 @@
     --card-foreground: 0 0% 95%;
     --popover: 240 8% 7%;
     --popover-foreground: 0 0% 95%;
-    --primary: 239 84% 67%;
+    --primary: 160 84% 39%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 6% 14%;
     --secondary-foreground: 0 0% 85%;
@@ -60,7 +60,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 6% 18%;
     --input: 240 6% 18%;
-    --ring: 239 84% 67%;
+    --ring: 160 84% 39%;
     --radius: 0.6rem;
 
     --surface: 15 15 17;
@@ -134,7 +134,7 @@
 
   .nav-item.active {
     @apply text-brand-400;
-    background-color: rgba(99,102,241,0.12);
+    background-color: rgba(5,150,105,0.12);
   }
 
   .nav-item.active::before {

@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Dumbbell } from 'lucide-react'
 
 export function SiteFooter() {
   const pathname = usePathname()
@@ -19,9 +18,7 @@ export function SiteFooter() {
       <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8">
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center">
-              <Dumbbell className="w-4 h-4 text-white" />
-            </div>
+            <img src="/fetch-fitness-icon.svg" alt="Fetch Fitness" className="w-8 h-8 rounded-lg object-cover" />
             <span className="font-bold text-foreground">Fetch Fitness</span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed">

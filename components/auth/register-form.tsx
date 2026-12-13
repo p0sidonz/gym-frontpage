@@ -6,6 +6,8 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { supabase, edgeFunctionAnonHeaders } from '@/lib/supabase'
 import { appHandoffUrl, getAppOrigin } from '@/lib/app-url'
+import { startLandingGoogleOAuth } from '@/lib/google-auth'
+import { GoogleButton } from '@/components/auth/google-button'
 import { Eye, EyeOff, Loader2, ChevronLeft, ChevronRight, Check, Info } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
@@ -110,6 +112,12 @@ export function RegisterForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({})
   const [globalError, setGlobalError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [otpCode, setOtpCode] = useState('')
+  const [otpInfo, setOtpInfo] = useState('')
+  const [otpVerified, setOtpVerified] = useState(false)
+  const [wantsDemoTrialFlag, setWantsDemoTrialFlag] = useState(true)
+  const [oauthUserId, setOauthUserId] = useState<string | null>(null)
+  const [googleLoading, setGoogleLoading] = useState(false)
 
   const update = (field: keyof FormData, value: string) => {
     setForm((f) => ({ ...f, [field]: value }))
@@ -118,18 +126,56 @@ export function RegisterForm() {
 
   useEffect(() => {
     const pid = searchParams.get('planId')
-    if (!pid) return
+    if (pid) {
+      let cancelled = false
+      ;(async () => {
+        const { data: pl } = await supabase.from('subscription_plans').select('price, features').eq('id', pid).maybeSingle()
+        if (cancelled || !pl) return
+        const isDemo = Number(pl.price) <= 0 || (pl.features as { is_demo?: boolean })?.is_demo === true
+        if (!isDemo) router.replace(`/checkout?planId=${encodeURIComponent(pid)}`)
+      })()
+      return () => {
+        cancelled = true
+      }
+    }
+  }, [searchParams, router])
+
+  useEffect(() => {
+    if (searchParams.get('oauth') !== 'google') return
     let cancelled = false
     ;(async () => {
-      const { data: pl } = await supabase.from('subscription_plans').select('price, features').eq('id', pid).maybeSingle()
-      if (cancelled || !pl) return
-      const isDemo = Number(pl.price) <= 0 || (pl.features as { is_demo?: boolean })?.is_demo === true
-      if (!isDemo) router.replace(`/checkout?planId=${encodeURIComponent(pid)}`)
+      const { data: { session } } = await supabase.auth.getSession()
+      if (cancelled || !session?.user) return
+      const meta = (session.user.user_metadata || {}) as Record<string, unknown>
+      const name = typeof meta.full_name === 'string'
+        ? meta.full_name
+        : typeof meta.name === 'string'
+          ? meta.name
+          : ''
+      setOauthUserId(session.user.id)
+      setForm((f) => ({
+        ...f,
+        role: 'gym_owner',
+        full_name: f.full_name || name,
+        email: f.email || session.user.email || '',
+      }))
+      setStep(2)
     })()
     return () => {
       cancelled = true
     }
-  }, [searchParams, router])
+  }, [searchParams])
+
+  const handleGoogleSignUp = async () => {
+    setGlobalError('')
+    setGoogleLoading(true)
+    try {
+      await startLandingGoogleOAuth('owner', 'register')
+    } catch (err: unknown) {
+      setGlobalError(err instanceof Error ? err.message : 'Google sign-up failed. Please try again.')
+      setGoogleLoading(false)
+    }
+  }
 
   const validateStep1 = () => {
     const errs: typeof errors = {}
@@ -188,6 +234,34 @@ export function RegisterForm() {
         wantsDemoTrial = Boolean(
           pl && (Number(pl.price) <= 0 || (pl.features as { is_demo?: boolean })?.is_demo === true),
         )
+      }
+
+      if (oauthUserId) {
+        const { data: sess } = await supabase.auth.getSession()
+        if (!sess.session) throw new Error('Google session expired. Please sign up again.')
+        await applyDemoTrialForGymOwner(supabase, {
+          userId: sess.session.user.id,
+          email: form.email || sess.session.user.email || '',
+          full_name: form.full_name || sess.session.user.email || 'Gym Owner',
+          phone: form.phone || null,
+          gym: {
+            name: form.gym_name,
+            address: form.gym_address,
+            city: form.gym_city,
+            state: form.gym_state,
+            postal_code: form.gym_postal_code,
+            country: form.gym_country,
+            phone: form.gym_phone,
+            gst_number: form.gst_number || null,
+          },
+        })
+        if (getAppOrigin()) {
+          window.location.href = appHandoffUrl(sess.session.access_token, sess.session.refresh_token)
+          return
+        }
+        setOtpVerified(true)
+        setStep(3)
+        return
       }
 
       const { error: authErr } = await supabase.auth.signUp({
@@ -267,6 +341,7 @@ export function RegisterForm() {
         }
       }
 
+      setWantsDemoTrialFlag(form.role === 'gym_owner' && wantsDemoTrial)
       if (sess.session && getAppOrigin()) {
         window.location.href = appHandoffUrl(sess.session.access_token, sess.session.refresh_token)
         return
@@ -275,6 +350,78 @@ export function RegisterForm() {
       setStep(3)
     } catch (err: unknown) {
       setGlobalError(err instanceof Error ? err.message : 'Registration failed. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleVerifySignupOtp = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const cleanCode = otpCode.trim().replace(/\s+/g, '')
+    if (cleanCode.length < 6) {
+      setGlobalError('Enter the verification code sent to your email.')
+      return
+    }
+    setLoading(true)
+    setGlobalError('')
+    setOtpInfo('')
+    try {
+      const { data, error: verifyErr } = await supabase.auth.verifyOtp({
+        email: form.email.trim(),
+        token: cleanCode,
+        type: 'signup',
+      })
+      if (verifyErr) throw verifyErr
+
+      if (data.session && form.role === 'gym_owner' && wantsDemoTrialFlag) {
+        try {
+          await applyDemoTrialForGymOwner(supabase, {
+            userId: data.session.user.id,
+            email: form.email,
+            full_name: form.full_name,
+            phone: form.phone || null,
+            gym: {
+              name: form.gym_name,
+              address: form.gym_address,
+              city: form.gym_city,
+              state: form.gym_state,
+              postal_code: form.gym_postal_code,
+              country: form.gym_country,
+              phone: form.gym_phone,
+              gst_number: form.gst_number || null,
+            },
+          })
+        } catch (err) {
+          console.error(err)
+        }
+      }
+
+      if (data.session && getAppOrigin()) {
+        window.location.href = appHandoffUrl(data.session.access_token, data.session.refresh_token)
+        return
+      }
+
+      setOtpVerified(true)
+    } catch (err: unknown) {
+      setGlobalError(err instanceof Error ? err.message : 'Invalid or expired verification code.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleResendSignupOtp = async () => {
+    setLoading(true)
+    setGlobalError('')
+    setOtpInfo('')
+    try {
+      const { error: resendErr } = await supabase.auth.resend({
+        type: 'signup',
+        email: form.email.trim(),
+      })
+      if (resendErr) throw resendErr
+      setOtpInfo(`Verification code resent to ${form.email.trim()}.`)
+    } catch (err: unknown) {
+      setGlobalError(err instanceof Error ? err.message : 'Could not resend code.')
     } finally {
       setLoading(false)
     }
@@ -315,6 +462,20 @@ export function RegisterForm() {
       <AnimatePresence mode="wait">
         {step === 1 && (
           <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
+            <GoogleButton
+              label="Sign up with Google"
+              onClick={handleGoogleSignUp}
+              disabled={loading}
+              loading={googleLoading}
+            />
+            <div className="relative my-2">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-border/70" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2.5 text-muted-foreground">or register with email</span>
+              </div>
+            </div>
             <Field id="reg-name" label="Full Name" {...f('full_name')} placeholder="John Smith" />
             <Field id="reg-email" label="Email Address" type="email" {...f('email')} placeholder="you@example.com" />
             <Field id="reg-phone" label="Phone Number" type="tel" {...f('phone')} placeholder="+91 98765 43210" note="Optional — international format" />
@@ -440,25 +601,68 @@ export function RegisterForm() {
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-4">
               <Check className="w-8 h-8 text-emerald-400" />
             </div>
-            <h3 className="text-xl font-bold text-foreground mb-2">Account Created!</h3>
-            <p className="text-sm text-muted-foreground mb-2">
-              We&apos;ve sent a verification email to <strong className="text-foreground">{form.email}</strong>.
+            <h3 className="text-xl font-bold text-foreground mb-2">
+              {otpVerified ? 'Email Verified!' : 'Verify Your Email'}
+            </h3>
+            <p className="text-sm text-muted-foreground mb-4">
+              {otpVerified ? (
+                'Your account is active and ready. Sign in to open your dashboard.'
+              ) : (
+                <>
+                  We&apos;ve sent a verification code to <strong className="text-foreground">{form.email}</strong>. Enter it below to activate your account.
+                </>
+              )}
             </p>
-            {form.role === 'gym_owner' && (
-              <div className="mb-4 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm flex items-start gap-2">
+            {form.role === 'gym_owner' && !otpVerified && (
+              <div className="mb-4 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-start gap-2 text-left">
                 <Check className="w-4 h-4 flex-shrink-0 mt-0.5" aria-hidden />
                 <span>
-                  Next step: verify your email, then sign in. As a new user, your <strong className="font-semibold">90-day demo</strong> will be activated for your gym — full access, no card required.
+                  Once verified, your <strong className="font-semibold">90-day demo</strong> activates automatically — full access, no card required.
                 </span>
               </div>
             )}
-            <button
-              type="button"
-              onClick={() => router.push('/login')}
-              className="w-full py-2.5 px-4 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm transition-colors"
-            >
-              Go to Login
-            </button>
+            {otpInfo && (
+              <div className="mb-3 p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs">{otpInfo}</div>
+            )}
+            {!otpVerified ? (
+              <form onSubmit={handleVerifySignupOtp} className="space-y-3 text-left">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  required
+                  maxLength={10}
+                  value={otpCode}
+                  onChange={(e) => setOtpCode(e.target.value)}
+                  placeholder="Enter verification code"
+                  className="w-full px-3 py-2.5 rounded-lg bg-surface-100 border border-border text-foreground text-center text-lg font-bold tracking-[0.35em] placeholder:text-sm placeholder:tracking-normal placeholder:font-normal placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-500/50"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-2.5 px-4 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                >
+                  {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+                  {loading ? 'Verifying…' : 'Verify Code & Continue'}
+                </button>
+                <div className="flex items-center justify-between text-xs pt-1">
+                  <button type="button" onClick={() => router.push('/login')} className="text-muted-foreground hover:text-foreground">
+                    Go to Login
+                  </button>
+                  <button type="button" disabled={loading} onClick={handleResendSignupOtp} className="text-brand-400 hover:text-brand-300 font-medium">
+                    Resend code
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <button
+                type="button"
+                onClick={() => router.push('/login')}
+                className="w-full py-2.5 px-4 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm transition-colors"
+              >
+                Go to Login
+              </button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
